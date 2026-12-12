@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gala de Premios del Grupo 2026</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --card-2: #191f2e;
+      --border: #262f45;
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #7c5cff;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 60px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-success {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #07140c;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.25s ease;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #c4b5fd;
+      background: rgba(124, 92, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .cat-title {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+    .cat-desc {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .rule-note {
+      font-size: 0.82rem;
+      color: #fcd34d;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 540px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .opt-btn:hover { border-color: #64748b; }
+    .opt-btn.selected {
+      background: rgba(124, 92, 255, 0.22);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      margin: 10px 0;
+    }
+    .result-cat {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .result-cat:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .bar-row {
+      margin: 8px 0;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .bar-bg {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+    .code-box {
+      background: var(--card-2);
+      border: 1px dashed #475569;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Gala de Premios del Grupo 2026</h1>
+        <p>Votación anónima • Sin cambiar voto • Resultados al final</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="btnToggleResults">Resultados del grupo</button>
+        <button class="btn" id="btnResetLocal">Reiniciar mi voto</button>
+      </div>
+    </div>
+
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const CANDIDATES = [
+      "Sanchez", "Pecci", "Bosio", "JR", "Leopoldo",
+      "Brianthe", "Matideidad", "Machuca", "Astra", "Jara"
+    ];
+
+    // multi: true permite elegir más de 2 personas en duplas o rivalidades
+    const CATEGORIES = [
+      // Gaming
+      { id: "c1", group: "Gaming", title: "El Camero del Año", desc: "El que siempre se pone el equipo al hombro cuando las papas queman.", multi: false },
+      { id: "c2", group: "Gaming", title: "El Tryhard", desc: "El que se toma una partida casual como si fuera la final del mundo.", multi: false },
+      { id: "c3", group: "Gaming", title: "Mejor Dupla / Bromance del Año", desc: "Los que mejor sinergia tienen jugando juntos o más se cubren (puedes elegir 2 o más).", multi: true },
+      { id: "c4", group: "Gaming", title: "Mayor Rivalidad", desc: "Los que viven compitiendo entre sí, picanteándose o troleándose en cada partida (puedes elegir 2 o más).", multi: true },
+
+      // Gaming: Mancos
+      { id: "c5", group: "Gaming: Mancos", title: 'El "Manos de Manteca" / Manco de Oro', desc: "El que erra lo inerrable en el momento más decisivo.", multi: false },
+      { id: "c6", group: "Gaming: Mancos", title: 'El "Culpa del Lag"', desc: "El que nunca asume un error propio y siempre culpa al ping, a los FPS o al joystick.", multi: false },
+      { id: "c7", group: "Gaming: Mancos", title: 'El "Teoría y Cero Práctica"', desc: "El que se mira mil guías, sabe todas las builds, pero después no pega una.", multi: false },
+      { id: "c8", group: "Gaming: Mancos", title: "El Carroñero / Roba-Kills", desc: "No hace daño en toda la pelea, aparece al final, mete una bala y se lleva el mérito.", multi: false },
+      { id: "c9", group: "Gaming: Mancos", title: "El Pacifista Involuntario", desc: "Termina una partida larga con 0 bajas y 15 muertes, asegurando que 'estaba haciendo otras cosas'.", multi: false },
+      { id: "c10", group: "Gaming: Mancos", title: 'El "Lo compré al pedo"', desc: "El que insiste para que todos se compren un juego nuevo, lo juegan dos horas y nunca más lo abre.", multi: false },
+
+      // Llamadas
+      { id: "c11", group: "Llamadas", title: 'El Fantasma / "Ya vuelvo"', desc: "Dice 'banca 5 minutos' y vuelve a las dos horas (o desaparece).", multi: false },
+      { id: "c12", group: "Llamadas", title: 'El "Una más y me voy" (y se queda 3 horas)', desc: "Amaga con irse a dormir a las 12 y a las 3 de la mañana sigue en llamada.", multi: false },
+      { id: "c13", group: "Llamadas", title: "El Noctámbulo / Vampiro", desc: "El que aparece recién a las 2 de la mañana cuando todos ya se están por ir.", multi: false },
+      { id: "c14", group: "Llamadas", title: "El Micrófono de Cartón / Ruido de Fondo", desc: "El que tiene el ventilador, perros ladrando o la familia gritando de fondo todo el día.", multi: false },
+      { id: "c15", group: "Llamadas", title: "El Comer con Micrófono Abierto", desc: "El que mastica papas fritas, toma sopa o sorbe el mate pegado al micrófono.", multi: false },
+      { id: "c16", group: "Llamadas", title: 'El "Estoy escuchando" (Mentira)', desc: "Está muteado mirando el celular y cuando le hablan dice '¿eh? ¿qué decías?'.", multi: false },
+      { id: "c17", group: "Llamadas", title: "El Tilteado / Rage Quit", desc: "El que se calienta al toque, golpea la mesa o tira Alt + F4 sin saludar.", multi: false },
+      { id: "c18", group: "Llamadas", title: 'El "Se me crasheó" / PC de Cartón', desc: "El que tarda 10 minutos más en cargar o se le congela la pantalla en medio de una partida clave.", multi: false },
+      { id: "c19", group: "Llamadas", title: "El Moderador / El Papá del Grupo", desc: "El que pone orden cuando todos gritan o el que organiza para que se conecten.", multi: false },
+
+      // Bizarros, Chismes y Memes Internos
+      { id: "c20", group: "Bizarros, Chismes y Memes Internos", title: "El Meme Andante / Frase del Año", desc: "La mejor frase fuera de contexto o el chiste interno que más se repitió.", multi: false },
+      { id: "c21", group: "Bizarros, Chismes y Memes Internos", title: "El Desaparecido (Laburante)", desc: "El que desapareció meses por ponerse de novio, estudiar o laburar y volvió como si nada.", multi: false },
+      { id: "c22", group: "Bizarros, Chismes y Memes Internos", title: "El Vendehumo", desc: "El que promete organizar juntadas, comprar juegos o armar servidores y nunca cumple.", multi: false },
+      { id: "c23", group: "Bizarros, Chismes y Memes Internos", title: 'El "Yo lo conozco" / El Enciclopedia', desc: "El que siempre tiene un dato inútil o una opinión sobre cualquier tema.", multi: false },
+
+      // Premios Principales (Cierre de la Gala)
+      { id: "c24", group: "Premios Principales (Cierre de la Gala)", title: "Revelación del Año", desc: "El que se sumó más seguido este año, pegó un salto grande de nivel o se integró al grupo.", multi: false },
+      { id: "c25", group: "Premios Principales (Cierre de la Gala)", title: "Premio Consuelo (El DiCaprio)", desc: "Para el que salga nominado en varias categorías y no gane ninguna.", multi: false },
+      { id: "c26", group: "Premios Principales (Cierre de la Gala)", title: "Premio a la Trayectoria", desc: "Para el veterano del grupo que está desde el día uno firme al pie del cañón.", multi: false },
+      { id: "c27", group: "Premios Principales (Cierre de la Gala)", title: "El MVP / Jugador Más Valioso del Grupo", desc: "El premio mayor para el que mantuvo activo el grupo todo el año y estuvo en todas.", multi: false }
+    ];
+
+    const STORAGE_VOTES = "gala2026_my_votes_v1";
+    const STORAGE_BUNDLE = "gala2026_bundle_codes_v1";
+
+    let myVotes = JSON.parse(localStorage.getItem(STORAGE_VOTES) || "{}");
+    let draftSelection = [];
+    let viewMode = "vote"; // "vote" | "summary" | "group"
+    let bundleInputText = localStorage.getItem(STORAGE_BUNDLE) || "";
+
+    function saveMyVotes() {
+      localStorage.setItem(STORAGE_VOTES, JSON.stringify(myVotes));
+    }
+
+    function firstUnvotedIndex() {
+      const idx = CATEGORIES.findIndex(c => !Array.isArray(myVotes[c.id]) || myVotes[c.id].length === 0);
+      return idx === -1 ? CATEGORIES.length : idx;
+    }
+
+    function encodeVoteCode() {
+      const compact = {};
+      CATEGORIES.forEach(c => {
+        if (Array.isArray(myVotes[c.id]) && myVotes[c.id].length) {
+          compact[c.id] = myVotes[c.id].map(name => CANDIDATES.indexOf(name)).filter(i => i >= 0);
+        }
+      });
+      const json = JSON.stringify(compact);
+      return "GALA26:" + btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodeSingleCode(raw) {
+      const clean = raw.trim().replace(/^GALA26:/, "");
+      if (!clean) return null;
+      const json = decodeURIComponent(escape(atob(clean)));
+      const parsed = JSON.parse(json);
+      const out = {};
+      for (const [catId, idxs] of Object.entries(parsed)) {
+        if (Array.isArray(idxs)) {
+          out[catId] = idxs.map(i => CANDIDATES[i]).filter(Boolean);
+        }
+      }
+      return out;
+    }
+
+    function computeGroupTotals(text) {
+      // Incluye siempre los votos locales propios si están completos o parciales, más los códigos pegados
+      const allBallots = [];
+      if (Object.keys(myVotes).length > 0) {
+        allBallots.push(myVotes);
+      }
+      const lines = text.split(/\n|,|\s+/).map(s => s.trim()).filter(Boolean);
+      for (const line of lines) {
+        try {
+          const decoded = decodeSingleCode(line);
+          if (decoded && Object.keys(decoded).length > 0) {
+            allBallots.push(decoded);
+          }
+        } catch (e) {
+          // Ignora texto que no sea un código válido
+        }
+      }
+
+      const totals = {};
+      CATEGORIES.forEach(c => {
+        totals[c.id] = {};
+        CANDIDATES.forEach(cand => totals[c.id][cand] = 0);
+      });
+
+      allBallots.forEach(ballot => {
+        CATEGORIES.forEach(c => {
+          const picks = ballot[c.id];
+          if (Array.isArray(picks)) {
+            picks.forEach(cand => {
+              if (totals[c.id][cand] !== undefined) {
+                totals[c.id][cand] += 1;
+              }
+            });
+          }
+        });
+      });
+
+      return { totals, ballotCount: allBallots.length };
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      const doneCount = CATEGORIES.filter(c => Array.isArray(myVotes[c.id]) && myVotes[c.id].length > 0).length;
+
+      if (viewMode === "group") {
+        const { totals, ballotCount } = computeGroupTotals(bundleInputText);
+        let catsHtml = "";
+        CATEGORIES.forEach(c => {
+          const catMap = totals[c.id];
+          const totalMarks = Object.values(catMap).reduce((a, b) => a + b, 0);
+          const sorted = [...CANDIDATES].sort((a, b) => catMap[b] - catMap[a]);
+          const bars = sorted.map(cand => {
+            const count = catMap[cand];
+            const pct = totalMarks > 0 ? ((count / totalMarks) * 100).toFixed(1) : "0.0";
+            return `
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>${cand}</span>
+                  <span>${count} votos (${pct}%)</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar-fill" style="width:${totalMarks > 0 ? (count / totalMarks) * 100 : 0}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          catsHtml += `
+            <div class="result-cat">
+              <div class="tag">${c.group}</div>
+              <h3 style="margin:0 0 8px; font-size:1.05rem;">${c.title}</h3>
+              ${bars}
+            </div>
+          `;
+        });
+
+        app.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 6px;">Porcentajes del Grupo (${ballotCount} boletas sumadas)</h2>
+            <p class="cat-desc">Pega aquí los códigos <code>GALA26:...</code> que te manden tus amigos (uno por línea o separados por espacio) para sumar los votos de todos y ver los porcentajes reales.</p>
+            <textarea id="bundleTextarea" placeholder="Pega aquí los códigos GALA26:... de tus amigos">${bundleInputText}</textarea>
+            <div class="actions">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btnApplyBundle">Calcular porcentajes</button>
+                <button class="btn" id="btnSampleVotes">Probar con votos de ejemplo</button>
+              </div>
+              <button class="btn" id="btnBackToVote">Volver a votar</button>
+            </div>
+          </div>
+          <div class="card">
+            ${catsHtml}
+          </div>
+        `;
+
+        document.getElementById("btnApplyBundle").onclick = () => {
+          bundleInputText = document.getElementById("bundleTextarea").value;
+          localStorage.setItem(STORAGE_BUNDLE, bundleInputText);
+          render();
+        };
+        document.getElementById("btnSampleVotes").onclick = () => {
+          // Genera 4 códigos de ejemplo para probar el cálculo de porcentajes al instante
+          const sample = [];
+          for (let u = 0; u < 4; u++) {
+            const fake = {};
+            CATEGORIES.forEach((c, idx) => {
+              const first = CANDIDATES[(idx + u) % CANDIDATES.length];
+              if (c.multi) {
+                const second = CANDIDATES[(idx + u + 1) % CANDIDATES.length];
+                const third = CANDIDATES[(idx + u + 2) % CANDIDATES.length];
+                fake[c.id] = [first, second, third];
+              } else {
+                fake[c.id] = [first];
+              }
+            });
+            const compact = {};
+            Object.entries(fake).forEach(([k, arr]) => compact[k] = arr.map(n => CANDIDATES.indexOf(n)));
+            sample.push("GALA26:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact)))));
+          }
+          bundleInputText = sample.join("\n");
+          localStorage.setItem(STORAGE_BUNDLE, bundleInputText);
+          render();
+        };
+        document.getElementById("btnBackToVote").onclick = () => {
+          viewMode = doneCount === CATEGORIES.length ? "summary" : "vote";
+          render();
+        };
+        return;
+      }
+
+      if (doneCount === CATEGORIES.length || viewMode === "summary") {
+        const code = encodeVoteCode();
+        const rows = CATEGORIES.map(c => {
+          const picks = myVotes[c.id] || [];
+          return `<div style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:12px;">
+            <span style="color:var(--muted); font-size:0.9rem;">${c.title}</span>
+            <strong style="text-align:right; font-size:0.9rem;">${picks.length ? picks.join(", ") : "Sin votar"}</strong>
+          </div>`;
+        }).join("");
+
+        app.innerHTML = `
+          <div class="card">
+            <div class="tag">Completado ${doneCount} / ${CATEGORIES.length}</div>
+            <h2 style="margin:0 0 8px;">Tus votos están bloqueados</h2>
+            <p class="cat-desc">Manda este código por WhatsApp para que se sume al porcentaje general de todos los amigos:</p>
+            <div class="code-box" id="myCodeBox">${code}</div>
+            <div class="actions" style="margin-bottom:14px;">
+              <button class="btn btn-success" id="btnCopyCode">Copiar mi código de voto</button>
+              <button class="btn btn-primary" id="btnOpenGroupFromSummary">Ver / Sumar porcentajes del grupo</button>
+            </div>
+            ${rows}
+          </div>
+        `;
+
+        document.getElementById("btnCopyCode").onclick = () => {
+          navigator.clipboard?.writeText(code);
+          document.getElementById("btnCopyCode").textContent = "¡Código copiado!";
+        };
+        document.getElementById("btnOpenGroupFromSummary").onclick = () => {
+          viewMode = "group";
+          render();
+        };
+        return;
+      }
+
+      const currentIdx = firstUnvotedIndex();
+      const cat = CATEGORIES[currentIdx];
+      const pct = Math.round((doneCount / CATEGORIES.length) * 100);
+
+      const optionButtons = CANDIDATES.map(name => {
+        const isSelected = draftSelection.includes(name);
+        return `
+          <button type="button" class="opt-btn ${isSelected ? "selected" : ""}" data-cand="${name}">
+            <span>${name}</span>
+            <span>${isSelected ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      const ruleText = cat.multi
+        ? "Categoría múltiple (duplas/rivalidades): puedes elegir 1, 2 o más candidatos. Una vez confirmado, no se cambia."
+        : "Elige 1 candidato. Una vez confirmado, no se puede cambiar.";
+
+      app.innerHTML = `
+        <div class="progress-meta">
+          <span>CATEGORÍA ${currentIdx + 1} DE ${CATEGORIES.length}</span>
+          <span>${pct}% completado</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+        <div class="card">
+          <div class="tag">${cat.group}</div>
+          <h2 class="cat-title">${cat.title}</h2>
+          <p class="cat-desc">${cat.desc}</p>
+          <div class="rule-note">${ruleText}</div>
+          <div class="options-grid">
+            ${optionButtons}
+          </div>
+          <div class="actions">
+            <span style="color:var(--muted); font-size:0.85rem;">
+              Seleccionados: <strong>${draftSelection.length ? draftSelection.join(", ") : "ninguno"}</strong>
+            </span>
+            <button type="button" class="btn btn-primary" id="btnConfirmVote" ${draftSelection.length === 0 ? "disabled" : ""}>
+              Confirmar Voto (No se puede cambiar)
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.onclick = () => {
+          const cand = btn.getAttribute("data-cand");
+          if (cat.multi) {
+            if (draftSelection.includes(cand)) {
+              draftSelection = draftSelection.filter(x => x !== cand);
+            } else {
+              draftSelection.push(cand);
+            }
+          } else {
+            draftSelection = [cand];
+          }
+          render();
+        };
+      });
+
+      document.getElementById("btnConfirmVote").onclick = () => {
+        if (draftSelection.length === 0) return;
+        myVotes[cat.id] = [...draftSelection];
+        draftSelection = [];
+        saveMyVotes();
+        render();
+      };
+    }
+
+    document.getElementById("btnToggleResults").onclick = () => {
+      viewMode = viewMode === "group" ? "vote" : "group";
+      render();
+    };
+
+    document.getElementById("btnResetLocal").onclick = () => {
+      myVotes = {};
+      draftSelection = [];
+      saveMyVotes();
+      viewMode = "vote";
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
